@@ -2,14 +2,17 @@
 
 #include <assert.h>
 
+#include "backends/imgui_impl_sdlrenderer3.h"
+
 constexpr f32 BOID_LENGTH = 10.0f;
 constexpr f32 BOID_HALF_WIDTH = 3.5f;
 
 static SDL_Vertex g_boid_vertices[BOID_COUNT * 3];
 
-void render_frame(SDL_Renderer *renderer, Boids *boids) {
+void render_frame(SDL_Renderer *renderer, Boids *boids, ImDrawData *ui_draw_data) {
     assert(renderer && "render_frame needs a renderer");
     assert(boids && "render_frame needs a Boids instance");
+    assert(ui_draw_data && "render_frame needs the UI draw data");
 
     for (i32 i = 0; i < BOID_COUNT; i++) {
         f32 speed = SDL_sqrtf(boids->vel_x[i] * boids->vel_x[i] + boids->vel_y[i] * boids->vel_y[i]);
@@ -33,8 +36,13 @@ void render_frame(SDL_Renderer *renderer, Boids *boids) {
         vertex[2].tex_coord = {0.0f, 0.0f};
     }
 
+    SDL_SetRenderLogicalPresentation(renderer, (i32)WORLD_WIDTH, (i32)WORLD_HEIGHT, SDL_LOGICAL_PRESENTATION_LETTERBOX);
     SDL_SetRenderDrawColorFloat(renderer, 0.05f, 0.06f, 0.09f, 1.0f);
     SDL_RenderClear(renderer);
     SDL_RenderGeometry(renderer, nullptr, g_boid_vertices, BOID_COUNT * 3, nullptr, 0);
+
+    // ImGui lays out and receives mouse input in window coordinates, so it has to skip the world letterboxing.
+    SDL_SetRenderLogicalPresentation(renderer, 0, 0, SDL_LOGICAL_PRESENTATION_DISABLED);
+    ImGui_ImplSDLRenderer3_RenderDrawData(ui_draw_data, renderer);
     SDL_RenderPresent(renderer);
 }

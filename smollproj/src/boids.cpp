@@ -4,13 +4,9 @@
 #include <string.h>
 #include <SDL3/SDL_stdinc.h>
 
-constexpr f32 NEIGHBOR_RADIUS = 32.0f;
-constexpr f32 SEPARATION_RADIUS = 12.0f;
 constexpr f32 ALIGNMENT_WEIGHT = 1.0f;
 constexpr f32 COHESION_WEIGHT = 1.0f;
 constexpr f32 SEPARATION_WEIGHT = 15.0f;
-constexpr f32 MIN_SPEED = 60.0f;
-constexpr f32 MAX_SPEED = 140.0f;
 
 constexpr i32 GRID_WIDTH = (i32)(WORLD_WIDTH / NEIGHBOR_RADIUS);
 constexpr i32 GRID_HEIGHT = (i32)(WORLD_HEIGHT / NEIGHBOR_RADIUS);
@@ -33,9 +29,12 @@ static BoidsGrid g_grid;
 void boids_init(Boids *boids) {
     assert(boids && "boids_init needs a Boids instance");
 
+    boids->min_speed = 60.0f;
+    boids->max_speed = 140.0f;
+    boids->separation_radius = 12.0f;
     for (i32 i = 0; i < BOID_COUNT; i++) {
         f32 angle = SDL_randf() * 2.0f * SDL_PI_F;
-        f32 speed = MIN_SPEED + SDL_randf() * (MAX_SPEED - MIN_SPEED);
+        f32 speed = boids->min_speed + SDL_randf() * (boids->max_speed - boids->min_speed);
         boids->pos_x[i] = SDL_randf() * WORLD_WIDTH;
         boids->pos_y[i] = SDL_randf() * WORLD_HEIGHT;
         boids->vel_x[i] = SDL_cosf(angle) * speed;
@@ -45,7 +44,10 @@ void boids_init(Boids *boids) {
 
 void boids_update(Boids *boids, f32 dt) {
     assert(boids && "boids_update needs a Boids instance");
+    assert(boids->min_speed <= boids->max_speed && "speed range is inverted");
+    assert(boids->separation_radius <= NEIGHBOR_RADIUS && "separation only sees boids inside the neighbor radius");
 
+    f32 separation_radius_sq = boids->separation_radius * boids->separation_radius;
     memset(g_grid.cell_start, 0, sizeof(g_grid.cell_start));
     for (i32 i = 0; i < BOID_COUNT; i++) {
         // Wrapping a tiny negative position can round up to exactly the world size.
@@ -121,7 +123,7 @@ void boids_update(Boids *boids, f32 dt) {
                     sum_vel_y += g_grid.vel_y[j];
                     sum_offset_x += offset_x;
                     sum_offset_y += offset_y;
-                    if (distance_sq < SEPARATION_RADIUS * SEPARATION_RADIUS) {
+                    if (distance_sq < separation_radius_sq) {
                         separation_x -= offset_x;
                         separation_y -= offset_y;
                     }
@@ -141,12 +143,12 @@ void boids_update(Boids *boids, f32 dt) {
             }
 
             f32 speed = SDL_sqrtf(vel_x * vel_x + vel_y * vel_y);
-            if (speed > MAX_SPEED) {
-                vel_x *= MAX_SPEED / speed;
-                vel_y *= MAX_SPEED / speed;
-            } else if (speed < MIN_SPEED && speed > 0.0f) {
-                vel_x *= MIN_SPEED / speed;
-                vel_y *= MIN_SPEED / speed;
+            if (speed > boids->max_speed) {
+                vel_x *= boids->max_speed / speed;
+                vel_y *= boids->max_speed / speed;
+            } else if (speed < boids->min_speed && speed > 0.0f) {
+                vel_x *= boids->min_speed / speed;
+                vel_y *= boids->min_speed / speed;
             }
 
             pos_x += vel_x * dt;

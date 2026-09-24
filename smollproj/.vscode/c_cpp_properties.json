@@ -10,7 +10,8 @@
             "cppStandard": "c++17",
             "includePath": [
                 "${workspaceFolder}/src",
-                "${workspaceFolder}/libs/SDL3-3.4.0"
+                "${workspaceFolder}/libs/SDL3-3.4.0",
+                "${workspaceFolder}/libs/imgui-1.92.5"
             ],
             "defines": ["_DEBUG", "_MT"]
         },
@@ -24,7 +25,8 @@
             "cppStandard": "c++17",
             "includePath": [
                 "${workspaceFolder}/src",
-                "${workspaceFolder}/libs/SDL3-3.4.0"
+                "${workspaceFolder}/libs/SDL3-3.4.0",
+                "${workspaceFolder}/libs/imgui-1.92.5"
             ],
             "defines": ["NDEBUG", "_MT"]
         }
