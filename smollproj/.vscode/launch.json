@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug boids",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug/boids.exe",
+            "cwd": "${workspaceFolder}/build/debug",
+            "console": "integratedTerminal",
+            "preLaunchTask": "build debug"
+        },
+        {
+            "name": "Run boids (release)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/release/boids.exe",
+            "cwd": "${workspaceFolder}/build/release",
+            "console": "integratedTerminal",
+            "preLaunchTask": "build release"
+        }
+    ]
+}

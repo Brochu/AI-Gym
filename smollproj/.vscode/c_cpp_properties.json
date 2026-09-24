@@ -1,0 +1,33 @@
+{
+    "configurations": [
+        {
+            "name": "Debug",
+            "compilerPath": "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe",
+            "compilerArgs": ["/EHsc", "/GR-", "/MTd"],
+            "windowsSdkVersion": "10.0.26100.0",
+            "intelliSenseMode": "windows-msvc-x64",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "includePath": [
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/libs/SDL3-3.4.0"
+            ],
+            "defines": ["_DEBUG", "_MT"]
+        },
+        {
+            "name": "Release",
+            "compilerPath": "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe",
+            "compilerArgs": ["/EHsc", "/GR-", "/MT"],
+            "windowsSdkVersion": "10.0.26100.0",
+            "intelliSenseMode": "windows-msvc-x64",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "includePath": [
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/libs/SDL3-3.4.0"
+            ],
+            "defines": ["NDEBUG", "_MT"]
+        }
+    ],
+    "version": 4
+}
