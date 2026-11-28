@@ -1,3 +1,5 @@
+#include "arena.cpp"
+#include "settings.cpp"
 #include "boids.cpp"
 #include "render.cpp"
 #include "main.cpp"
